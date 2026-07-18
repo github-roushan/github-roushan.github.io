@@ -33,7 +33,7 @@ const Footer = () => {
             <FaLinkedin size={28} color="#0A66C2" />
           </a>
           <a
-            href="https://x.com/Roushan01550155"
+            href="https://x.com/procoder9973"
             target="_blank"
             rel="noopener noreferrer"
             className="transform origin-bottom transition-colors transition-transform duration-300 ease-out hover:scale-[2] hover:-translate-y-3 hover:z-10 group-hover:-translate-y-2 last:group-hover:translate-x-2"
