@@ -7,7 +7,6 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
-import Footer from './components/Footer';
 import Courses from './components/Courses';
 import { motion } from "framer-motion";
 import Bookshelf from './components/Bookshelf';
@@ -36,8 +35,6 @@ function AppContent({ toggleTheme, theme }) {
           <Route path="/bookshelf" element={<Bookshelf />} />
         </Routes>
       </motion.main>
-
-      {!isHome && <Footer />}
     </div>
   );
 }
