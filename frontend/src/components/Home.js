@@ -42,11 +42,23 @@ const pillars = [
   }
 ];
 
+const telemetryMetrics = [
+  { label: "ml::tok_per_sec", type: "number", base: 43, range: 35 },
+  { label: "epoll::events_handled", type: "number", base: 3123, range: 250 },
+  { label: "grpc::p99_latency", type: "float", base: 0.16, range: 0.04, unit: "ms" },
+  { label: "raft::leader_term", type: "fixed", value: "42 (Quorum OK)" },
+  { label: "cache::l1_hit_rate", type: "fixed", value: "99.8%" }
+];
+
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0); // 0 = Hero, 1 = Engineering Architecture
   const [roleIndex, setRoleIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const isScrollingRef = useRef(false);
+
+  // Telemetry thought bubble states
+  const [telemetryIndex, setTelemetryIndex] = useState(0);
+  const [telemetryValue, setTelemetryValue] = useState('');
 
   // Rotating roles
   useEffect(() => {
@@ -55,6 +67,34 @@ const Home = () => {
     }, 3000);
     return () => clearInterval(timer);
   }, []);
+
+  // Telemetry Thought Bubble Stream & Ubuntu-dock cycling
+  useEffect(() => {
+    const activeMetric = telemetryMetrics[telemetryIndex];
+
+    // Jitter live value
+    const jitterInterval = setInterval(() => {
+      if (activeMetric.type === "number") {
+        const val = Math.floor(activeMetric.base + (Math.random() - 0.45) * activeMetric.range);
+        setTelemetryValue(`${activeMetric.label}: ${val.toLocaleString()}`);
+      } else if (activeMetric.type === "float") {
+        const val = (activeMetric.base + (Math.random() - 0.45) * activeMetric.range).toFixed(2);
+        setTelemetryValue(`${activeMetric.label}: ${val}${activeMetric.unit}`);
+      } else {
+        setTelemetryValue(`${activeMetric.label}: ${activeMetric.value}`);
+      }
+    }, 180);
+
+    // Switch to next telemetry metric every 3.6s
+    const switchTimer = setTimeout(() => {
+      setTelemetryIndex((prev) => (prev + 1) % telemetryMetrics.length);
+    }, 3600);
+
+    return () => {
+      clearInterval(jitterInterval);
+      clearTimeout(switchTimer);
+    };
+  }, [telemetryIndex]);
 
   // Single scroll gesture / Arrow key slide transition
   useEffect(() => {
@@ -234,10 +274,31 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Column: Visual Avatar + Floating Tech Badges */}
+            {/* Right Column: Visual Avatar + Telemetry Thought Bubble + Floating Badges */}
             <div className="lg:col-span-5 relative flex justify-center items-center py-4">
-              {/* Ambient backdrop glow */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-emerald-500/15 to-purple-500/20 blur-3xl rounded-full pointer-events-none" />
+              
+              {/* Telemetry Thought Bubble (Ubuntu Dock / Genie Minimize-and-Expand Animation) */}
+              <div className="absolute -top-12 sm:-top-14 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={telemetryIndex}
+                    initial={{ opacity: 0, scale: 0.05, y: 60, transformOrigin: "bottom center" }}
+                    animate={{ opacity: 1, scale: 1, y: 0, transformOrigin: "bottom center" }}
+                    exit={{ opacity: 0, scale: 0.05, y: 60, transformOrigin: "bottom center" }}
+                    transition={{
+                      duration: 0.42,
+                      ease: [0.34, 1.56, 0.64, 1]
+                    }}
+                    className="relative px-3.5 py-1.5 rounded-2xl bg-zinc-900/95 dark:bg-black/95 border border-emerald-500/50 text-emerald-400 font-mono text-[11px] sm:text-xs shadow-2xl backdrop-blur-xl flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                    <span>{telemetryValue || "sys::kernel::init"}</span>
+
+                    {/* Speech balloon tail pointing down to robot head */}
+                    <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-zinc-900/95 dark:bg-black/95 border-r border-b border-emerald-500/50 rotate-45" />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
               {/* Main Avatar Container */}
               <motion.div 
