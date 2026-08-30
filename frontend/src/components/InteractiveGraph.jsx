@@ -60,12 +60,12 @@ const InteractiveGraph = () => {
     let shootingPackets = [];
 
     const initScene = (w, h) => {
-      // 1. Aurora Orbs (Mesh)
+      // 1. Aurora Orbs (Mesh) - Soft & Deep Ambient
       auroraOrbs = [
-        { x: w * 0.22, y: h * 0.35, vx: 0.5, vy: 0.3, baseR: 320, r: 320, phase: 0, darkColor: 'rgba(37, 99, 235, 0.28)', lightColor: 'rgba(59, 130, 246, 0.12)' },
-        { x: w * 0.78, y: h * 0.40, vx: -0.4, vy: 0.5, baseR: 350, r: 350, phase: 2, darkColor: 'rgba(168, 85, 247, 0.25)', lightColor: 'rgba(168, 85, 247, 0.10)' },
-        { x: w * 0.48, y: h * 0.78, vx: 0.3, vy: -0.4, baseR: 300, r: 300, phase: 4, darkColor: 'rgba(16, 185, 129, 0.22)', lightColor: 'rgba(16, 185, 129, 0.09)' },
-        { x: w * 0.85, y: h * 0.82, vx: -0.3, vy: -0.3, baseR: 260, r: 260, phase: 1, darkColor: 'rgba(56, 189, 248, 0.20)', lightColor: 'rgba(56, 189, 248, 0.08)' }
+        { x: w * 0.22, y: h * 0.35, vx: 0.3, vy: 0.2, baseR: 320, r: 320, phase: 0, darkColor: 'rgba(37, 99, 235, 0.12)', lightColor: 'rgba(59, 130, 246, 0.04)' },
+        { x: w * 0.78, y: h * 0.40, vx: -0.25, vy: 0.3, baseR: 350, r: 350, phase: 2, darkColor: 'rgba(168, 85, 247, 0.10)', lightColor: 'rgba(168, 85, 247, 0.03)' },
+        { x: w * 0.48, y: h * 0.78, vx: 0.2, vy: -0.25, baseR: 300, r: 300, phase: 4, darkColor: 'rgba(16, 185, 129, 0.09)', lightColor: 'rgba(16, 185, 129, 0.03)' },
+        { x: w * 0.85, y: h * 0.82, vx: -0.2, vy: -0.2, baseR: 260, r: 260, phase: 1, darkColor: 'rgba(56, 189, 248, 0.08)', lightColor: 'rgba(56, 189, 248, 0.02)' }
       ];
 
       // 2. Labeled Distributed Topology Nodes
@@ -182,40 +182,31 @@ const InteractiveGraph = () => {
         }
       }
 
-      // Radial Cursor Spotlight
-      const spotRadius = 260;
-      const spotGrad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, spotRadius);
-      spotGrad.addColorStop(0, dark ? 'rgba(59, 130, 246, 0.18)' : 'rgba(59, 130, 246, 0.10)');
-      spotGrad.addColorStop(0.5, dark ? 'rgba(16, 185, 129, 0.06)' : 'rgba(16, 185, 129, 0.04)');
-      spotGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      // Subtle Cursor Grid Revealer (Zero color wash/glare over text)
+      if (mouse.active) {
+        const spotRadius = 180;
+        ctx.strokeStyle = dark ? 'rgba(59, 130, 246, 0.09)' : 'rgba(59, 130, 246, 0.06)';
+        ctx.lineWidth = 0.8;
+        const startX = Math.floor((mouse.x - spotRadius) / gridSize) * gridSize;
+        const endX = Math.ceil((mouse.x + spotRadius) / gridSize) * gridSize;
+        const startY = Math.floor((mouse.y - spotRadius) / gridSize) * gridSize;
+        const endY = Math.ceil((mouse.y + spotRadius) / gridSize) * gridSize;
 
-      ctx.fillStyle = spotGrad;
-      ctx.beginPath();
-      ctx.arc(mouse.x, mouse.y, spotRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Highlight grid lines within cursor spotlight
-      ctx.strokeStyle = dark ? 'rgba(59, 130, 246, 0.15)' : 'rgba(59, 130, 246, 0.10)';
-      ctx.lineWidth = 1;
-      const startX = Math.floor((mouse.x - spotRadius) / gridSize) * gridSize;
-      const endX = Math.ceil((mouse.x + spotRadius) / gridSize) * gridSize;
-      const startY = Math.floor((mouse.y - spotRadius) / gridSize) * gridSize;
-      const endY = Math.ceil((mouse.y + spotRadius) / gridSize) * gridSize;
-
-      for (let x = startX; x <= endX; x += gridSize) {
-        if (x >= 0 && x <= w) {
-          ctx.beginPath();
-          ctx.moveTo(x, Math.max(0, startY));
-          ctx.lineTo(x, Math.min(h, endY));
-          ctx.stroke();
+        for (let x = startX; x <= endX; x += gridSize) {
+          if (x >= 0 && x <= w) {
+            ctx.beginPath();
+            ctx.moveTo(x, Math.max(0, startY));
+            ctx.lineTo(x, Math.min(h, endY));
+            ctx.stroke();
+          }
         }
-      }
-      for (let y = startY; y <= endY; y += gridSize) {
-        if (y >= 0 && y <= h) {
-          ctx.beginPath();
-          ctx.moveTo(Math.max(0, startX), y);
-          ctx.lineTo(Math.min(w, endX), y);
-          ctx.stroke();
+        for (let y = startY; y <= endY; y += gridSize) {
+          if (y >= 0 && y <= h) {
+            ctx.beginPath();
+            ctx.moveTo(Math.max(0, startX), y);
+            ctx.lineTo(Math.min(w, endX), y);
+            ctx.stroke();
+          }
         }
       }
 
