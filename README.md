@@ -45,15 +45,6 @@ npm run deploy
 
 ---
 
-## 📬 Contact
-
-- **Website:** [procoder9973.dev](https://www.procoder9973.dev)
-- **LinkedIn:** [pro-coder-roshu](https://www.linkedin.com/in/pro-coder-roshu/)
-- **GitHub:** [@github-roushan](https://github.com/github-roushan)
-- **Email:** [roushan@procoder9973.dev](mailto:roushan@procoder9973.dev)
-
----
-
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
