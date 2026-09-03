@@ -1,38 +1,60 @@
-# Welcome to My Personal Website! 🎉
+# Roushan Kumar Singh — Portfolio
 
-This website showcases my projects, skills, and a bit about me.  
-The majority of the site was built by me, with additional support from **Gemini 2.5 Pro** 🚀.
+Personal portfolio and digital space showcasing projects, skills, and technical writings.
 
-
----
-
-## 📋 Features
-
-- **Portfolio**: A showcase of my projects and accomplishments.
-- **About Me**: Learn more about my journey and interests.
-- **Responsive Design**: Optimized for all devices, from desktops to mobiles.
+🔗 **Live Website:** [procoder9973.dev](https://www.procoder9973.dev)
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Tech Stack
 
-- **Frontend**: [React.js](https://reactjs.org/)
-- **Styling**: CSS, Tailwind, or Styled Components (TBD)
-
----
-
-## 📬 Contact Me
-
-If you'd like to connect or collaborate, you can reach me at:  
-**Email**: [procoder9973@gmail.com](mailto:procoder9973@gmail.com)  
-**LinkedIn**: [myLinkedIn](https://www.linkedin.com/in/pro-coder-roshu/)
+- **Framework:** [React](https://reactjs.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **Hosting:** [GitHub Pages](https://pages.github.com/)
 
 ---
 
-## ⭐ Acknowledgements
+## 🚀 Getting Started
 
-- Used Gemini to code help me on several things 💙
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+)
+- `npm`
+
+### Setup & Run
+```bash
+# Clone the repository
+git clone https://github.com/github-roushan/github-roushan.github.io.git
+cd github-roushan.github.io/frontend
+
+# Install dependencies
+npm install
+
+# Start development server
+npm start
+```
+
+### Build & Deploy
+```bash
+# Build for production
+npm run build
+
+# Deploy to GitHub Pages
+npm run deploy
+```
 
 ---
 
-### 🙌 Thank You for Visiting
+## 📬 Contact
+
+- **Website:** [procoder9973.dev](https://www.procoder9973.dev)
+- **LinkedIn:** [pro-coder-roshu](https://www.linkedin.com/in/pro-coder-roshu/)
+- **GitHub:** [@github-roushan](https://github.com/github-roushan)
+- **Email:** [roushan@procoder9973.dev](mailto:roushan@procoder9973.dev)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
+
