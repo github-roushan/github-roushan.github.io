@@ -2,7 +2,7 @@
 
 Personal portfolio and digital space showcasing projects, skills, and technical writings.
 
-🔗 **Live Website:** [procoder9973.dev](https://www.procoder9973.dev)
+🔗 **Live Website:** [procoder9973.me](https://www.procoder9973.me)
 
 ---
 
